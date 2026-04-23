@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %} — {{ 'Edit' if equip else 'Add' }} Equipment{% endblock %}
+{% block page_title %}{{ 'Edit' if equip else 'Add' }} Equipment{% endblock %}
+{% block content %}
+<div class="card" style="max-width:680px">
+  <div class="card-header">
+    <span class="card-title"><i class="fa-solid fa-truck-monster" style="color:var(--accent);margin-right:8px"></i>{{ 'Edit' if equip else 'New' }} Equipment</span>
+    <a href="{{ url_for('equipment') }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  </div>
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Equipment Name</label>
+        <input type="text" name="equip_name" value="{{ equip.equip_name if equip else '' }}" required placeholder="e.g. T-90 Bhishma Tank"/>
+      </div>
+      <div class="form-group">
+        <label>Equipment Type</label>
+        <select name="equip_type" required>
+          {% for t in ['Armoured Vehicle','Aircraft','Naval Vessel','Weapon System','Communication','Surveillance','Transport','Engineering Equipment','Other'] %}
+          <option value="{{ t }}" {{ 'selected' if equip and equip.equip_type==t else '' }}>{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Serial Number</label>
+        <input type="text" name="serial_no" value="{{ equip.serial_no if equip else '' }}" required placeholder="e.g. SN-T90-001"/>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select name="status" required>
+          {% for s in ['Active','Under Maintenance','Decommissioned'] %}
+          <option value="{{ s }}" {{ 'selected' if equip and equip.status==s else '' }}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Assign to Unit</label>
+        <select name="unit_id" required>
+          <option value="">-- Select Unit --</option>
+          {% for u in units %}
+          <option value="{{ u.unit_id }}" {{ 'selected' if equip and equip.unit_id==u.unit_id else '' }}>{{ u.unit_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:12px">
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> {{ 'Update' if equip else 'Save' }}</button>
+      <a href="{{ url_for('equipment') }}" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

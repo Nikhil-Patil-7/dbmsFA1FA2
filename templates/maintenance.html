@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %} — Maintenance{% endblock %}
+{% block page_title %}Maintenance Records{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <span class="card-title"><i class="fa-solid fa-wrench" style="color:var(--warning);margin-right:8px"></i>Maintenance Log</span>
+    <a href="{{ url_for('add_maintenance') }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Record</a>
+  </div>
+  {% if records %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Equipment</th><th>Date</th><th>Type</th><th>Technician</th><th>Cost (₹)</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for m in records %}
+        <tr>
+          <td style="font-family:var(--mono);color:var(--muted)">{{ m.maint_id }}</td>
+          <td style="font-weight:600;color:#fff">{{ m.equip_name }}</td>
+          <td style="font-family:var(--mono);font-size:12px">{{ m.maint_date }}</td>
+          <td>{{ m.maint_type }}</td>
+          <td>{{ m.technician }}</td>
+          <td style="font-family:var(--mono)">{{ "%.2f"|format(m.cost) }}</td>
+          <td>
+            {% if m.status == 'Completed' %}<span class="badge badge-complete">Completed</span>
+            {% elif m.status == 'In Progress' %}<span class="badge badge-maint">In Progress</span>
+            {% else %}<span class="badge badge-pending">Pending</span>{% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('delete_maintenance', mid=m.maint_id) }}" class="btn btn-danger"
+               onclick="return confirm('Delete this record?')"><i class="fa-solid fa-trash"></i></a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty"><i class="fa-solid fa-wrench"></i>No maintenance records yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

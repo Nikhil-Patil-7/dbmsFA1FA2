@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %} — Add Maintenance{% endblock %}
+{% block page_title %}Add Maintenance Record{% endblock %}
+{% block content %}
+<div class="card" style="max-width:680px">
+  <div class="card-header">
+    <span class="card-title"><i class="fa-solid fa-wrench" style="color:var(--warning);margin-right:8px"></i>New Maintenance Entry</span>
+    <a href="{{ url_for('maintenance') }}" class="btn btn-outline btn-sm"><i class="fa-solid fa-arrow-left"></i> Back</a>
+  </div>
+  <form method="POST">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Equipment</label>
+        <select name="equip_id" required>
+          <option value="">-- Select Equipment --</option>
+          {% for e in equips %}
+          <option value="{{ e.equip_id }}">{{ e.equip_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Maintenance Date</label>
+        <input type="date" name="maint_date" required/>
+      </div>
+      <div class="form-group">
+        <label>Maintenance Type</label>
+        <select name="maint_type" required>
+          {% for t in ['Scheduled','Emergency','Overhaul','Inspection','Repair'] %}
+          <option value="{{ t }}">{{ t }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Technician Name</label>
+        <input type="text" name="technician" required placeholder="e.g. Subedar Anil Kumar"/>
+      </div>
+      <div class="form-group">
+        <label>Cost (₹)</label>
+        <input type="number" name="cost" step="0.01" min="0" value="0" required/>
+      </div>
+      <div class="form-group full">
+        <label>Status</label>
+        <select name="status">
+          {% for s in ['Completed','In Progress','Pending'] %}
+          <option value="{{ s }}">{{ s }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:24px;display:flex;gap:12px">
+      <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save</button>
+      <a href="{{ url_for('maintenance') }}" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

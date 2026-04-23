@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %} — Error{% endblock %}
+{% block page_title %}Database Error{% endblock %}
+{% block content %}
+<div class="card" style="max-width:600px;border-color:rgba(255,68,85,0.3)">
+  <div style="text-align:center;padding:32px">
+    <i class="fa-solid fa-triangle-exclamation" style="font-size:48px;color:var(--danger);margin-bottom:16px;display:block"></i>
+    <h2 style="font-family:var(--head);color:#fff;margin-bottom:12px">Database Connection Error</h2>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:20px">{{ error }}</p>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:16px;text-align:left;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:24px">
+      Make sure:<br>
+      1. XAMPP is running (Apache + MySQL)<br>
+      2. Database 'defense_inventory' exists<br>
+      3. Run the SQL setup file first<br>
+      4. Check user/password in app.py
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Retry</a>
+  </div>
+</div>
+{% endblock %}

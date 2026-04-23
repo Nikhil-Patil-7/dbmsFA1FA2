@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %} — Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total Units</div>
+    <div class="stat-value">{{ stats.units }}</div>
+    <i class="fa-solid fa-flag stat-icon"></i>
+  </div>
+  <div class="stat-card blue">
+    <div class="stat-label">Total Equipment</div>
+    <div class="stat-value">{{ stats.equipment }}</div>
+    <i class="fa-solid fa-truck-monster stat-icon"></i>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Active Equipment</div>
+    <div class="stat-value">{{ stats.active }}</div>
+    <i class="fa-solid fa-circle-check stat-icon"></i>
+  </div>
+  <div class="stat-card warn">
+    <div class="stat-label">Maintenance Records</div>
+    <div class="stat-value">{{ stats.maint }}</div>
+    <i class="fa-solid fa-wrench stat-icon"></i>
+  </div>
+  <div class="stat-card blue">
+    <div class="stat-label">Procurements</div>
+    <div class="stat-value">{{ stats.procure }}</div>
+    <i class="fa-solid fa-box-open stat-icon"></i>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Active Deployments</div>
+    <div class="stat-value">{{ stats.deploy }}</div>
+    <i class="fa-solid fa-location-dot stat-icon"></i>
+  </div>
+</div>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title"><i class="fa-solid fa-truck-monster" style="color:var(--accent);margin-right:8px"></i>Recent Equipment</span>
+      <a href="{{ url_for('equipment') }}" class="btn btn-outline btn-sm">View All</a>
+    </div>
+    {% if recent_eq %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Name</th><th>Type</th><th>Status</th><th>Unit</th></tr></thead>
+        <tbody>
+          {% for e in recent_eq %}
+          <tr>
+            <td>{{ e.equip_name }}</td>
+            <td>{{ e.equip_type }}</td>
+            <td>
+              {% if e.status == 'Active' %}<span class="badge badge-active">Active</span>
+              {% elif e.status == 'Under Maintenance' %}<span class="badge badge-maint">Maintenance</span>
+              {% else %}<span class="badge badge-decomm">Decommissioned</span>{% endif %}
+            </td>
+            <td style="color:var(--muted)">{{ e.unit_name }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><i class="fa-solid fa-inbox"></i>No equipment records yet.</div>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title"><i class="fa-solid fa-wrench" style="color:var(--warning);margin-right:8px"></i>Recent Maintenance</span>
+      <a href="{{ url_for('maintenance') }}" class="btn btn-outline btn-sm">View All</a>
+    </div>
+    {% if recent_ma %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Equipment</th><th>Type</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+          {% for m in recent_ma %}
+          <tr>
+            <td>{{ m.equip_name }}</td>
+            <td>{{ m.maint_type }}</td>
+            <td style="font-family:var(--mono);font-size:12px">{{ m.maint_date }}</td>
+            <td>
+              {% if m.status == 'Completed' %}<span class="badge badge-complete">Done</span>
+              {% else %}<span class="badge badge-pending">{{ m.status }}</span>{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="empty"><i class="fa-solid fa-inbox"></i>No maintenance records yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
